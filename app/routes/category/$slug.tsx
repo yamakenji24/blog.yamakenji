@@ -1,5 +1,5 @@
 import type { MetaFunction, LoaderFunction } from '@remix-run/node';
-import { json } from '@remix-run/node';
+import { data } from '@remix-run/node';
 import { useLoaderData } from '@remix-run/react';
 import { usePageDescription, usePageTitle, useOGImageUrl } from '~/hooks';
 import { getBlogsByCategory, type Blog } from '~/lib/blogs.server';
@@ -14,9 +14,9 @@ type LoaderData = {
 export const loader: LoaderFunction = async ({ params }) => {
   const category = params.slug ?? '';
   const blogs = getBlogsByCategory(category);
-  const data: LoaderData = { blogs, category };
+  const loaderData: LoaderData = { blogs, category };
 
-  return json(data, {
+  return data(loaderData, {
     headers: {
       'Cache-Control': 'public, max-age=60 s-maxage=60',
     },

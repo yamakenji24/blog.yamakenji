@@ -36,6 +36,8 @@
     "@mdx-js/rollup": "^3.1.1",
     "@playwright/test": "^1.65.1",
     "@remix-run/dev": "^2.17.5",
+    "@remix-run/route-config": "^2.17.5",
+    "@remix-run/routes-option-adapter": "^2.17.5",
     "@remix-run/serve": "^2.17.5",
     "@remix-run/v1-route-convention": "^0.1.4",
     "@testing-library/jest-dom": "^8.0.0",
