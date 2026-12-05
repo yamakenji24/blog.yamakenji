@@ -1,7 +1,7 @@
 import type { MetaFunction, LoaderFunction } from '@remix-run/node';
 import { json } from '@remix-run/node';
 import { useLoaderData } from '@remix-run/react';
-import { getBlogsByTag, Blog } from '~/lib/blogs';
+import { getBlogsByTag, type Blog } from '~/lib/blogs.server';
 import { usePageDescription, usePageTitle, useOGImageUrl } from '~/hooks';
 import { BreadCrumb, BLOG_LIST_TITLE } from '~/components/common';
 import { BlogListLayout } from '~/components/blog/BlogListLayout';

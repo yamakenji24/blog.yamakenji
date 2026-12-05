@@ -1,5 +1,5 @@
 import type { LoaderFunctionArgs } from '@remix-run/node';
-import { getAllBlogs } from '~/lib/blogs';
+import { getAllBlogs } from '~/lib/blogs.server';
 
 export async function loader({ request }: LoaderFunctionArgs) {
   const blogs = getAllBlogs();

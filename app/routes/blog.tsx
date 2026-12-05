@@ -1,4 +1,4 @@
-import styles from 'highlight.js/styles/github-dark-dimmed.css';
+import styles from 'highlight.js/styles/github-dark-dimmed.css?url';
 import type { LinksFunction } from '@remix-run/node';
 import { Outlet } from '@remix-run/react';
 

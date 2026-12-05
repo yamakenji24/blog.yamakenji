@@ -3,7 +3,6 @@ import type { LinksFunction } from '@remix-run/node';
 import { json } from '@remix-run/node';
 import {
   Links,
-  LiveReload,
   Meta,
   Outlet,
   Scripts,
@@ -17,8 +16,8 @@ import { usePageTitle } from './hooks';
 import { SideBar } from './components/common';
 import { Footer } from './components/common/Footer';
 import { Header } from './components/common/Header';
-import { getAllTags, getAllCategories } from './lib/blogs';
-import styles from './styles/app.css';
+import { getAllTags, getAllCategories } from './lib/blogs.server';
+import styles from '../styles/app.css?url';
 
 type LoaderData = {
   tags: string[];
@@ -86,7 +85,6 @@ function Document({ children, title }: { children: ReactNode; title?: string }) 
         <RouteChangeAnnouncement />
         <ScrollRestoration />
         <Scripts />
-        {process.env.NODE_ENV === 'development' && <LiveReload />}
       </body>
     </html>
   );

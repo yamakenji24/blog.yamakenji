@@ -3,7 +3,7 @@ import { json } from '@remix-run/node';
 import { useLoaderData } from '@remix-run/react';
 
 import { usePageDescription, usePageTitle, useOGImageUrl } from '~/hooks';
-import { getAllBlogs, Blog } from '~/lib/blogs';
+import { getAllBlogs, type Blog } from '~/lib/blogs.server';
 import { BreadCrumb, BLOG_LIST_TITLE } from '~/components/common';
 import { BlogListLayout } from '~/components/blog/BlogListLayout';
 

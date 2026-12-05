@@ -2,7 +2,7 @@ import type { MetaFunction, LoaderFunction } from '@remix-run/node';
 import { json } from '@remix-run/node';
 import { useLoaderData } from '@remix-run/react';
 import { usePageDescription, usePageTitle, useOGImageUrl } from '~/hooks';
-import { getBlogsByCategory, Blog } from '~/lib/blogs';
+import { getBlogsByCategory, type Blog } from '~/lib/blogs.server';
 import { BreadCrumb, BLOG_LIST_TITLE } from '~/components/common';
 import { BlogListLayout } from '~/components/blog/BlogListLayout';
 
