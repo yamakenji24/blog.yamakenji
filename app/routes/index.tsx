@@ -1,27 +1,19 @@
-import type { MetaFunction, LoaderFunctionArgs } from '@remix-run/node';
+import type { MetaFunction } from '@remix-run/node';
 import { json } from '@remix-run/node';
 import { useLoaderData } from '@remix-run/react';
 
-import {
-  usePageDescription,
-  usePageTitle,
-  useOGImageUrl,
-  getLocaleFromURL,
-  useLocale,
-} from '~/hooks';
+import { usePageDescription, usePageTitle, useOGImageUrl } from '~/hooks';
 import { getAllBlogs, Blog } from '~/lib/blogs';
-import { BreadCrumb } from '~/components/common';
+import { BreadCrumb, BLOG_LIST_TITLE } from '~/components/common';
 import { BlogListLayout } from '~/components/blog/BlogListLayout';
 
 type LoaderData = {
   blogs: Blog[];
-  locale: 'en' | 'ja';
 };
 
-export async function loader({ request }: LoaderFunctionArgs) {
-  const locale = getLocaleFromURL(request.url);
+export async function loader() {
   const blogs = getAllBlogs();
-  const data: LoaderData = { blogs, locale };
+  const data: LoaderData = { blogs };
 
   return json(data, {
     headers: {
@@ -48,12 +40,11 @@ export const meta: MetaFunction = () => {
 
 // https://remix.run/guides/routing#index-routes
 export default function Index() {
-  const { blogs, locale } = useLoaderData<LoaderData>();
-  const { linkTitle } = useLocale(locale);
+  const { blogs } = useLoaderData<LoaderData>();
 
   return (
     <div className="flex-col">
-      <BreadCrumb linkTitle={linkTitle} locale="/" />
+      <BreadCrumb linkTitle={BLOG_LIST_TITLE} locale="/" />
       <BlogListLayout blogs={blogs} link="/blog/" />
     </div>
   );

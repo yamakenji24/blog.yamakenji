@@ -1,5 +1,7 @@
 import { LinkLayout } from '../LinkLayout';
 
+export const BLOG_LIST_TITLE = '記事一覧';
+
 type Props = {
   name?: string;
   to?: string;

@@ -1,4 +1,3 @@
-// ja
 import * as firstPost from '../routes/blog/first-post.mdx';
 import * as reverseProxy from '../routes/blog/reverse-proxy.mdx';
 import * as whatsScrum from '../routes/blog/whats-scrum.mdx';
@@ -14,9 +13,6 @@ import * as rightWayToNavigateRDB from '../routes/blog/right_way_to_navigate_RDB
 import * as AuthleteAuthorization from '../routes/blog/authlete-authorization-code-flow.mdx';
 import * as raspberryPiK3sCluster from '../routes/blog/raspberry-pi-k3s-cluster.mdx';
 import * as changeingJobs2025 from '../routes/blog/change-jobs-2025.mdx';
-
-// en
-import * as sample from '../routes/en/blog/sample.mdx';
 
 const defaultBlogs = [
   firstPost,
@@ -35,7 +31,6 @@ const defaultBlogs = [
   raspberryPiK3sCluster,
   changeingJobs2025,
 ];
-const enblogs = [sample];
 
 export type Blog = {
   slug: string;
@@ -78,19 +73,14 @@ export function getAllBlogs(): Blog[] {
   return _blogs.sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
 }
 
-export function getAllENBlogs(): Blog[] {
-  const _enblogs = enblogs.map(postFromModule);
-  return _enblogs.sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
-}
-
-export function getAllTags(locale?: string): string[] {
-  const blogs = locale === 'en' ? getAllENBlogs() : getAllBlogs();
+export function getAllTags(): string[] {
+  const blogs = getAllBlogs();
   const tags = blogs.map((blog) => blog.tags).flat();
   return Array.from(new Set(tags));
 }
 
-export function getAllCategories(locale?: string): string[] {
-  const blogs = locale === 'en' ? getAllENBlogs() : getAllBlogs();
+export function getAllCategories(): string[] {
+  const blogs = getAllBlogs();
   const categories = blogs.map((blog) => blog.category);
   return Array.from(new Set(categories));
 }
@@ -101,12 +91,4 @@ export function getBlogsByCategory(category: string): Blog[] {
 
 export function getBlogsByTag(tag: string): Blog[] {
   return getAllBlogs().filter((blog) => blog.tags.includes(tag));
-}
-
-export function getENBlogsByCategory(category: string): Blog[] {
-  return getAllENBlogs().filter((blog) => blog.category === category);
-}
-
-export function getENBlogsByTag(tag: string): Blog[] {
-  return getAllENBlogs().filter((blog) => blog.tags.includes(tag));
 }

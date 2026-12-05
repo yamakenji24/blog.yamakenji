@@ -1,28 +1,20 @@
 import type { MetaFunction, LoaderFunction } from '@remix-run/node';
 import { json } from '@remix-run/node';
 import { useLoaderData } from '@remix-run/react';
-import {
-  usePageDescription,
-  usePageTitle,
-  useOGImageUrl,
-  getLocaleFromURL,
-  useLocale,
-} from '~/hooks';
+import { usePageDescription, usePageTitle, useOGImageUrl } from '~/hooks';
 import { getBlogsByCategory, Blog } from '~/lib/blogs';
-import { BreadCrumb } from '~/components/common';
+import { BreadCrumb, BLOG_LIST_TITLE } from '~/components/common';
 import { BlogListLayout } from '~/components/blog/BlogListLayout';
 
 type LoaderData = {
   blogs: Blog[];
   category: string;
-  locale: 'en' | 'ja';
 };
 
-export const loader: LoaderFunction = async ({ params, request }) => {
+export const loader: LoaderFunction = async ({ params }) => {
   const category = params.slug ?? '';
   const blogs = getBlogsByCategory(category);
-  const locale = getLocaleFromURL(request.url);
-  const data: LoaderData = { blogs, category, locale };
+  const data: LoaderData = { blogs, category };
 
   return json(data, {
     headers: {
@@ -46,12 +38,16 @@ export const meta: MetaFunction = () => {
 };
 
 export default function Category() {
-  const { blogs, category, locale } = useLoaderData<LoaderData>();
-  const { linkTitle } = useLocale(locale);
+  const { blogs, category } = useLoaderData<LoaderData>();
 
   return (
     <div className="flex-col">
-      <BreadCrumb to={'category/' + category} name={category} linkTitle={linkTitle} locale="/" />
+      <BreadCrumb
+        to={'category/' + category}
+        name={category}
+        linkTitle={BLOG_LIST_TITLE}
+        locale="/"
+      />
       <BlogListLayout blogs={blogs} link="/blog/" />
     </div>
   );

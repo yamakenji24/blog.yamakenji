@@ -2,28 +2,20 @@ import type { MetaFunction, LoaderFunction } from '@remix-run/node';
 import { json } from '@remix-run/node';
 import { useLoaderData } from '@remix-run/react';
 import { getBlogsByTag, Blog } from '~/lib/blogs';
-import {
-  usePageDescription,
-  usePageTitle,
-  useOGImageUrl,
-  getLocaleFromURL,
-  useLocale,
-} from '~/hooks';
-import { BreadCrumb } from '~/components/common';
+import { usePageDescription, usePageTitle, useOGImageUrl } from '~/hooks';
+import { BreadCrumb, BLOG_LIST_TITLE } from '~/components/common';
 import { BlogListLayout } from '~/components/blog/BlogListLayout';
 
 type LoaderData = {
   blogs: Blog[];
   tag: string;
-  locale: 'en' | 'ja';
 };
 
-export const loader: LoaderFunction = async ({ params, request }) => {
+export const loader: LoaderFunction = async ({ params }) => {
   const tag = params.slug ?? '';
   const blogs = getBlogsByTag(tag);
-  const locale = getLocaleFromURL(request.url);
 
-  const data: LoaderData = { blogs, tag, locale };
+  const data: LoaderData = { blogs, tag };
 
   return json(data, {
     headers: {
@@ -47,12 +39,11 @@ export const meta: MetaFunction = () => {
 };
 
 export default function TagPost() {
-  const { blogs, tag, locale } = useLoaderData<LoaderData>();
-  const { linkTitle } = useLocale(locale);
+  const { blogs, tag } = useLoaderData<LoaderData>();
 
   return (
     <div className="flex-col">
-      <BreadCrumb to={'tag/' + tag} name={tag} linkTitle={linkTitle} locale="/" />
+      <BreadCrumb to={'tag/' + tag} name={tag} linkTitle={BLOG_LIST_TITLE} locale="/" />
       <BlogListLayout blogs={blogs} link="/blog/" />
     </div>
   );

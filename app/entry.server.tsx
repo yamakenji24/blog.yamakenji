@@ -1,7 +1,6 @@
 import { renderToString } from 'react-dom/server';
 import { RemixServer } from '@remix-run/react';
 import type { EntryContext } from '@remix-run/node';
-import { RecoilRoot } from 'recoil';
 
 export default async function handleRequest(
   request: Request,
@@ -9,11 +8,7 @@ export default async function handleRequest(
   responseHeaders: Headers,
   remixContext: EntryContext,
 ) {
-  const markup = renderToString(
-    <RecoilRoot>
-      <RemixServer context={remixContext} url={request.url} />
-    </RecoilRoot>,
-  );
+  const markup = renderToString(<RemixServer context={remixContext} url={request.url} />);
 
   responseHeaders.set('Content-Type', 'text/html');
 
