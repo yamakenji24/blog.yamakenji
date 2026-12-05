@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Link } from '@remix-run/react';
+import { Link } from 'react-router';
 
 type Props = {
   children?: React.ReactNode;

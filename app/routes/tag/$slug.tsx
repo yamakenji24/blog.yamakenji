@@ -1,7 +1,5 @@
-import type { MetaFunction, LoaderFunction } from '@remix-run/node';
-import { json } from '@remix-run/node';
-import { useLoaderData } from '@remix-run/react';
-import { getBlogsByTag, Blog } from '~/lib/blogs';
+import { type LoaderFunction, type MetaFunction, data, useLoaderData } from 'react-router';
+import { getBlogsByTag, type Blog } from '~/lib/blogs.server';
 import { usePageDescription, usePageTitle, useOGImageUrl } from '~/hooks';
 import { BreadCrumb, BLOG_LIST_TITLE } from '~/components/common';
 import { BlogListLayout } from '~/components/blog/BlogListLayout';
@@ -15,9 +13,9 @@ export const loader: LoaderFunction = async ({ params }) => {
   const tag = params.slug ?? '';
   const blogs = getBlogsByTag(tag);
 
-  const data: LoaderData = { blogs, tag };
+  const loaderData: LoaderData = { blogs, tag };
 
-  return json(data, {
+  return data(loaderData, {
     headers: {
       'Cache-Control': 'public, max-age=60 s-maxage=60',
     },
