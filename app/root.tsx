@@ -1,5 +1,5 @@
 import { type ReactNode, useState, useEffect, useRef, memo } from 'react';
-import type { LinksFunction, LoaderFunctionArgs } from '@remix-run/node';
+import type { LinksFunction } from '@remix-run/node';
 import { json } from '@remix-run/node';
 import {
   Links,
@@ -13,29 +13,26 @@ import {
   useRouteError,
   isRouteErrorResponse,
 } from '@remix-run/react';
-import { usePageTitle, getLocaleFromURL, useGetLocale } from './hooks';
+import { usePageTitle } from './hooks';
 import { SideBar } from './components/common';
 import { Footer } from './components/common/Footer';
 import { Header } from './components/common/Header';
 import { getAllTags, getAllCategories } from './lib/blogs';
-import { i18nData } from '~/lib/i18n';
 import styles from './styles/app.css';
 
 type LoaderData = {
   tags: string[];
   categories: string[];
-  _locale: 'en' | 'ja';
 };
 
 export const links: LinksFunction = () => {
   return [{ rel: 'stylesheet', href: styles }];
 };
 
-export async function loader({ request }: LoaderFunctionArgs) {
-  const _locale = getLocaleFromURL(request.url);
-  const tags = getAllTags(_locale);
-  const categories = getAllCategories(_locale);
-  const data = { tags, categories, _locale };
+export async function loader() {
+  const tags = getAllTags();
+  const categories = getAllCategories();
+  const data: LoaderData = { tags, categories };
 
   return json(data, {
     headers: {
@@ -46,38 +43,21 @@ export async function loader({ request }: LoaderFunctionArgs) {
 
 export default function App() {
   const { tags, categories } = useLoaderData<typeof loader>();
-  const [newTags, setNewTags] = useState(tags);
-  const [newCategories, setNewCategories] = useState(categories);
-  const locale = useGetLocale();
-  const link = i18nData[locale].link;
-
-  useEffect(() => {
-    setNewTags(getAllTags(locale));
-    setNewCategories(getAllCategories(locale));
-  }, [locale]);
 
   return (
-    <Document locale={locale}>
-      <Layout tags={newTags} categories={newCategories} link={link}>
+    <Document>
+      <Layout tags={tags} categories={categories} link="/">
         <Outlet />
       </Layout>
     </Document>
   );
 }
 
-function Document({
-  children,
-  title,
-  locale,
-}: {
-  children: ReactNode;
-  title?: string;
-  locale: string;
-}) {
+function Document({ children, title }: { children: ReactNode; title?: string }) {
   const pageTitle = usePageTitle(title);
 
   return (
-    <html lang={locale}>
+    <html lang="ja">
       <head>
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-92H3NH80F7" />
         <script
@@ -114,7 +94,7 @@ function Document({
 type Props = {
   children: ReactNode;
   link: string;
-} & Omit<LoaderData, '_locale'>;
+} & LoaderData;
 
 function Layout({ tags, categories, children, link }: Props) {
   return (
