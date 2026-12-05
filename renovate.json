@@ -14,12 +14,6 @@
   "commitMessagePrefix": "[Renovate] ",
   "packageRules": [
     {
-      "groupName": "Storybook",
-      "matchPackagePatterns": ["^storybook", "^@storybook"],
-      "automerge": true,
-      "automergeSchedule": ["before 10am"]
-    },
-    {
       "groupName": "React",
       "matchPackageNames": ["@types/react", "@types/react-dom"],
       "matchPackagePrefixes": ["react"],
@@ -30,12 +24,6 @@
       "groupName": "Eslint",
       "matchPackageNames": ["@typescript-eslint/eslint-plugin", "@typescript-eslint/parser"],
       "matchPackagePrefixes": ["eslint"],
-      "automerge": true,
-      "automergeSchedule": ["before 10am"]
-    },
-    {
-      "groupName": "@emotion",
-      "matchPackagePrefixes": ["@emotion"],
       "automerge": true,
       "automergeSchedule": ["before 10am"]
     },

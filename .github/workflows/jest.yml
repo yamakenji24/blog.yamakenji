@@ -6,8 +6,13 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - name: Install and cache dependencies
+      - name: Checkout
         uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: 'package.json'
+          cache: 'npm'
       - name: Install dependencies
         run: npm ci
       - name: Run test
