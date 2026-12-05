@@ -1,40 +1,56 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:base"
+    "config:recommended"
   ],
   "ignorePresets": [":prHourlyLimit2"],
   "timezone": "Asia/Tokyo",
-  "ignorePaths": [
-    ".github/workflows/*"
-  ],
+  "schedule": ["before 12am every weekday"],
   "prHourlyLimit": 2,
   "prConcurrentLimit": 5,
   "labels": ["Renovate"],
   "commitMessagePrefix": "[Renovate] ",
+  "minimumReleaseAge": "7 days",
+  "internalChecksFilter": "strict",
+  "automergeSchedule": ["before 10am"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "ワークフローで固定している vercel CLI の版を更新する",
+      "managerFilePatterns": ["/^\\.github/workflows/preview-deploy\\.yaml$/"],
+      "matchStrings": ["vercel@(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      "depNameTemplate": "vercel",
+      "datasourceTemplate": "npm"
+    }
+  ],
   "packageRules": [
     {
       "groupName": "React",
-      "matchPackageNames": ["@types/react", "@types/react-dom"],
-      "matchPackagePrefixes": ["react"],
-      "automerge": true,
-      "automergeSchedule": ["before 10am"]
+      "matchPackageNames": ["react", "react-dom", "@types/react", "@types/react-dom"]
     },
     {
-      "groupName": "Eslint",
-      "matchPackageNames": ["@typescript-eslint/eslint-plugin", "@typescript-eslint/parser"],
-      "matchPackagePrefixes": ["eslint"],
-      "automerge": true,
-      "automergeSchedule": ["before 10am"]
+      "groupName": "React Router",
+      "matchPackageNames": ["react-router", "@react-router/*", "@vercel/react-router"]
     },
     {
-      "matchUpdateTypes": ["major", "minor", "patch"],
-      "automerge": true,
-      "automergeSchedule": ["before 10am"]
+      "groupName": "ESLint",
+      "matchPackageNames": ["eslint", "eslint-*", "@typescript-eslint/*"]
+    },
+    {
+      "description": "minor と patch は CI が通れば自動マージする",
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true
+    },
+    {
+      "description": "major は Dependency Dashboard で承認してから PR を作る",
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true,
+      "automerge": false
+    },
+    {
+      "description": "GitHub Actions とワークフローで固定した CLI は自動マージしない",
+      "matchManagers": ["github-actions", "custom.regex"],
+      "automerge": false
     }
-  ],
-  "schedule": ["before 12am every weekday"],
-  "automergeSchedule": [
-    "before 10am"
   ]
 }
