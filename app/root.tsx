@@ -1,7 +1,7 @@
 import { type ReactNode, useState, useEffect, useRef, memo } from 'react';
-import type { LinksFunction } from '@remix-run/node';
-import { data } from '@remix-run/node';
 import {
+  type LinksFunction,
+  data,
   Links,
   Meta,
   Outlet,
@@ -11,7 +11,7 @@ import {
   useLocation,
   useRouteError,
   isRouteErrorResponse,
-} from '@remix-run/react';
+} from 'react-router';
 import { usePageTitle } from './hooks';
 import { SideBar } from './components/common';
 import { Footer } from './components/common/Footer';

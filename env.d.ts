@@ -1,10 +1,11 @@
-/// <reference types="@remix-run/node" />
+/// <reference types="@react-router/node" />
 /// <reference types="vite/client" />
 
 declare module '*.mdx' {
-  import type { ComponentType } from 'react';
+  import type { FunctionComponent } from 'react';
 
-  const MDXComponent: ComponentType<Record<string, unknown>>;
+  const MDXComponent: FunctionComponent<Record<string, unknown>>;
   export const attributes: Record<string, unknown>;
+  export const meta: () => unknown;
   export default MDXComponent;
 }

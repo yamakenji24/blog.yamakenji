@@ -1,6 +1,4 @@
-import type { MetaFunction, LoaderFunction } from '@remix-run/node';
-import { data } from '@remix-run/node';
-import { useLoaderData } from '@remix-run/react';
+import { type LoaderFunction, type MetaFunction, data, useLoaderData } from 'react-router';
 import { getBlogsByTag, type Blog } from '~/lib/blogs.server';
 import { usePageDescription, usePageTitle, useOGImageUrl } from '~/hooks';
 import { BreadCrumb, BLOG_LIST_TITLE } from '~/components/common';

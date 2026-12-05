@@ -1,8 +1,19 @@
-import type { RouteConfig } from '@remix-run/route-config';
-import { remixRoutesOptionAdapter } from '@remix-run/routes-option-adapter';
-import { createRoutesFromFolders } from '@remix-run/v1-route-convention';
+import { readdirSync } from 'node:fs';
+import { type RouteConfig, index, route } from '@react-router/dev/routes';
 
-// v1 のフォルダ規約（routes/blog/xxx.mdx → /blog/xxx）でルートを作る。URL を変えないため
-export default remixRoutesOptionAdapter((defineRoutes) =>
-  createRoutesFromFolders(defineRoutes, { ignoredFilePatterns: ['**/.*'] }),
-) satisfies RouteConfig;
+// routes/blog/xxx.mdx を /blog/xxx に割り当てる。記事を追加してもここへの登録は不要
+const articleFiles = readdirSync(new URL('./routes/blog', import.meta.url)).filter((file) =>
+  file.endsWith('.mdx'),
+);
+
+export default [
+  index('routes/index.tsx'),
+  route(
+    'blog',
+    'routes/blog.tsx',
+    articleFiles.map((file) => route(file.replace(/\.mdx$/, ''), `routes/blog/${file}`)),
+  ),
+  route('category/:slug', 'routes/category/$slug.tsx'),
+  route('tag/:slug', 'routes/tag/$slug.tsx'),
+  route('blogs.rss', 'routes/blogs[.]rss.tsx'),
+] satisfies RouteConfig;
