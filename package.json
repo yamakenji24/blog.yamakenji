@@ -8,9 +8,9 @@
   },
   "license": "",
   "scripts": {
-    "build": "remix vite:build",
-    "dev": "remix vite:dev",
-    "start": "remix-serve ./build/server/index.js",
+    "build": "react-router build",
+    "dev": "react-router dev",
+    "start": "react-router-serve ./build/server/index.js",
     "test": "vitest",
     "test:e2e": "playwright test",
     "test:update-snapshots": "playwright test --update-snapshots",
@@ -19,27 +19,25 @@
     "fmt": "prettier --write 'app/**/*.{js,jsx,ts,tsx}' && eslint 'app/**/*.{js,jsx,ts,tsx}'",
     "lint-staged": "lint-staged",
     "show:e2e-report": "playwright show-report",
-    "install:playwright": "playwright install --with-deps"
+    "install:playwright": "playwright install --with-deps",
+    "typecheck": "react-router typegen && tsc"
   },
   "dependencies": {
-    "@remix-run/node": "^2.17.5",
-    "@remix-run/react": "^2.17.5",
+    "@react-router/node": "^7.18.7",
+    "@react-router/serve": "^7.18.7",
     "@remix-run/vercel": "^1.19.3",
     "@tailwindcss/typography": "^0.4.1",
+    "isbot": "^5.2.4",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-icons": "^4.3.1",
-    "rehype-highlight": "^7.0.0",
-    "remix": "^2.17.5"
+    "react-router": "^7.18.7",
+    "rehype-highlight": "^7.0.0"
   },
   "devDependencies": {
     "@mdx-js/rollup": "^3.1.1",
     "@playwright/test": "^1.65.1",
-    "@remix-run/dev": "^2.17.5",
-    "@remix-run/route-config": "^2.17.5",
-    "@remix-run/routes-option-adapter": "^2.17.5",
-    "@remix-run/serve": "^2.17.5",
-    "@remix-run/v1-route-convention": "^0.1.4",
+    "@react-router/dev": "^7.18.7",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^14.1.2",
     "@testing-library/user-event": "^14.4.3",

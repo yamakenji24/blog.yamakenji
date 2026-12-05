@@ -1,6 +1,4 @@
-import type { MetaFunction } from '@remix-run/node';
-import { data } from '@remix-run/node';
-import { useLoaderData } from '@remix-run/react';
+import { type MetaFunction, data, useLoaderData } from 'react-router';
 
 import { usePageDescription, usePageTitle, useOGImageUrl } from '~/hooks';
 import { getAllBlogs, type Blog } from '~/lib/blogs.server';

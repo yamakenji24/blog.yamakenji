@@ -1,17 +1,10 @@
-import { vitePlugin as remix } from '@remix-run/dev';
+import { reactRouter } from '@react-router/dev/vite';
 import mdx from '@mdx-js/rollup';
 import rehypeHighlight from 'rehype-highlight';
 import remarkFrontmatter from 'remark-frontmatter';
 import remarkMdxFrontmatter from 'remark-mdx-frontmatter';
 import { defineConfig } from 'vite';
 import tsconfigPaths from 'vite-tsconfig-paths';
-
-// v3_singleFetch での useLoaderData の型推論を有効にする
-declare module '@remix-run/node' {
-  interface Future {
-    v3_singleFetch: true;
-  }
-}
 
 export default defineConfig({
   plugins: [
@@ -20,17 +13,11 @@ export default defineConfig({
       remarkPlugins: [remarkFrontmatter, [remarkMdxFrontmatter, { name: 'attributes' }]],
       rehypePlugins: [rehypeHighlight],
     }),
-    remix({
-      // ルートは app/routes.ts で定義する
-      future: {
-        v3_fetcherPersist: true,
-        v3_lazyRouteDiscovery: true,
-        v3_relativeSplatPath: true,
-        v3_routeConfig: true,
-        v3_singleFetch: true,
-        v3_throwAbortReason: true,
-      },
-    }),
+    reactRouter(),
     tsconfigPaths(),
   ],
+  ssr: {
+    // react-icons v4 の ESM はディレクトリ import を含み Node で直接読めないため、サーバービルドに同梱する
+    noExternal: ['react-icons'],
+  },
 });
