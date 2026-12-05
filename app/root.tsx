@@ -1,6 +1,6 @@
 import { type ReactNode, useState, useEffect, useRef, memo } from 'react';
 import type { LinksFunction } from '@remix-run/node';
-import { json } from '@remix-run/node';
+import { data } from '@remix-run/node';
 import {
   Links,
   Meta,
@@ -31,9 +31,9 @@ export const links: LinksFunction = () => {
 export async function loader() {
   const tags = getAllTags();
   const categories = getAllCategories();
-  const data: LoaderData = { tags, categories };
+  const loaderData: LoaderData = { tags, categories };
 
-  return json(data, {
+  return data(loaderData, {
     headers: {
       'Cache-Control': 'public, max-age=60 s-maxage=60',
     },
