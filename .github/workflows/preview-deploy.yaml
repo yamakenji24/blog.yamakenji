@@ -14,7 +14,11 @@ jobs:
       name: preview
       url: ${{ steps.deploy.outputs.url }}
     steps:
+      # PR の head コミットをデプロイする。既定のマージコミットは作成者が
+      # GitHub の noreply アドレスになり、Vercel がアカウントと照合できずに止めるため
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version-file: 'package.json'
