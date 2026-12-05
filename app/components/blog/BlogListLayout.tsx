@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react';
-import { Blog } from '~/lib/blogs';
+import type { Blog } from '~/lib/blogs.server';
 import { ClassifyLayout } from './ClassifyLayout';
 import { DateLayout, LinkLayout } from '~/components/common';
 
