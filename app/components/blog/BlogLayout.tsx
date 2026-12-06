@@ -24,7 +24,7 @@ export const BlogLayout = ({ category, title, createdAt, updatedAt, tags, childr
           <h1 className="text-2xl font-bold">{title}</h1>
           <DateLayout createdAt={createdAt} updatedAt={updatedAt} />
           <ClassifyLayout category={category} tags={tags} />
-          <div className="prose prose-blue">{children}</div>
+          <div className="prose max-w-none prose-a:text-blue-600">{children}</div>
         </div>
       </div>
     </div>

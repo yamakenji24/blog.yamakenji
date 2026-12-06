@@ -12,7 +12,7 @@ function BlogListLayout({ blogs, link }: Props): ReactElement {
   return (
     <div className="md:pl-4">
       {blogs.map((blog) => (
-        <div key={blog.title} className="border m-1 p-2 rounded">
+        <div key={blog.title} className="border border-gray-200 m-1 p-2 rounded-sm">
           <LinkLayout to={link + blog.slug} prefetch="intent">
             <h2 className="font-bold">{blog.title}</h2>
             <DateLayout createdAt={blog.createdAt} updatedAt={blog.updatedAt} />
