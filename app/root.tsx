@@ -17,6 +17,7 @@ import { SideBar } from './components/common';
 import { Footer } from './components/common/Footer';
 import { Header } from './components/common/Header';
 import { getAllTags, getAllCategories } from './lib/blogs.server';
+import { PAGE_CACHE_HEADERS } from './lib/listPage';
 import styles from '../styles/app.css?url';
 
 type LoaderData = {
@@ -33,11 +34,7 @@ export async function loader() {
   const categories = getAllCategories();
   const loaderData: LoaderData = { tags, categories };
 
-  return data(loaderData, {
-    headers: {
-      'Cache-Control': 'public, max-age=60 s-maxage=60',
-    },
-  });
+  return data(loaderData, { headers: PAGE_CACHE_HEADERS });
 }
 
 export default function App() {

@@ -2,6 +2,7 @@ import { type MetaFunction, data, useLoaderData } from 'react-router';
 
 import { usePageDescription, usePageTitle, useOGImageUrl } from '~/hooks';
 import { getAllBlogs, type Blog } from '~/lib/blogs.server';
+import { PAGE_CACHE_HEADERS } from '~/lib/listPage';
 import { BreadCrumb, BLOG_LIST_TITLE } from '~/components/common';
 import { BlogListLayout } from '~/components/blog/BlogListLayout';
 
@@ -13,11 +14,7 @@ export async function loader() {
   const blogs = getAllBlogs();
   const loaderData: LoaderData = { blogs };
 
-  return data(loaderData, {
-    headers: {
-      'Cache-Control': 'public, max-age=60 s-maxage=60',
-    },
-  });
+  return data(loaderData, { headers: PAGE_CACHE_HEADERS });
 }
 
 // https://remix.run/api/conventions#meta

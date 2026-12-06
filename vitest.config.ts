@@ -8,7 +8,6 @@ export default defineConfig({
     environment: "jsdom",
     globals: true,
     setupFiles: ["./setup-test-env.ts"],
-    includeSource: ["./app/**/*.ts,tsx}"],
     exclude: ["node_modules", "e2e"],
   },
 });
