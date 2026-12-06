@@ -1,9 +1,8 @@
 import { type ReactNode, useState, useEffect, useRef, memo } from 'react';
-import type { LinksFunction } from '@remix-run/node';
-import { json } from '@remix-run/node';
 import {
+  type LinksFunction,
+  data,
   Links,
-  LiveReload,
   Meta,
   Outlet,
   Scripts,
@@ -12,13 +11,13 @@ import {
   useLocation,
   useRouteError,
   isRouteErrorResponse,
-} from '@remix-run/react';
+} from 'react-router';
 import { usePageTitle } from './hooks';
 import { SideBar } from './components/common';
 import { Footer } from './components/common/Footer';
 import { Header } from './components/common/Header';
-import { getAllTags, getAllCategories } from './lib/blogs';
-import styles from './styles/app.css';
+import { getAllTags, getAllCategories } from './lib/blogs.server';
+import styles from '../styles/app.css?url';
 
 type LoaderData = {
   tags: string[];
@@ -32,9 +31,9 @@ export const links: LinksFunction = () => {
 export async function loader() {
   const tags = getAllTags();
   const categories = getAllCategories();
-  const data: LoaderData = { tags, categories };
+  const loaderData: LoaderData = { tags, categories };
 
-  return json(data, {
+  return data(loaderData, {
     headers: {
       'Cache-Control': 'public, max-age=60 s-maxage=60',
     },
@@ -86,7 +85,6 @@ function Document({ children, title }: { children: ReactNode; title?: string }) 
         <RouteChangeAnnouncement />
         <ScrollRestoration />
         <Scripts />
-        {process.env.NODE_ENV === 'development' && <LiveReload />}
       </body>
     </html>
   );

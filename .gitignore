@@ -2,11 +2,9 @@ node_modules
 
 /.cache
 /build
-/public/build
-/api
 .vercel
-app/styles
 /test-results/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+/.react-router/
