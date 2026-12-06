@@ -17,16 +17,5 @@ export default defineConfig({
     tailwindcss(),
     reactRouter(),
     tsconfigPaths(),
-    // react-icons v4 の ESM はディレクトリ import を含み Node で直接読めないため、サーバービルドに同梱する。
-    // Vercel プリセットではサーバー環境の名前が ssr ではなくなり ssr.noExternal が効かないので、
-    // クライアント以外のすべての環境に設定する
-    {
-      name: 'bundle-react-icons-for-server',
-      configEnvironment(name) {
-        if (name !== 'client') {
-          return { resolve: { noExternal: ['react-icons'] } };
-        }
-      },
-    },
   ],
 });
