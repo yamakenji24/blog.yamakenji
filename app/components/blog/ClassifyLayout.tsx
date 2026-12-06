@@ -9,7 +9,7 @@ function ClassifyLayout({ category, tags }: Props) {
   return (
     <div className="flex flex-wrap">
       <LinkLayout to={'/category/' + category} prefetch="render">
-        <p className="text-xs inline-flex items-center font-bold leading-sm p-1 m-1 border border-blue-500 text-blue-600 rounded-md">
+        <p className="text-xs inline-flex items-center font-bold p-1 m-1 border border-blue-500 text-blue-600 rounded-md">
           {category}
         </p>
       </LinkLayout>

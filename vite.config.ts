@@ -1,5 +1,6 @@
 import { reactRouter } from '@react-router/dev/vite';
 import mdx from '@mdx-js/rollup';
+import tailwindcss from '@tailwindcss/vite';
 import rehypeHighlight from 'rehype-highlight';
 import remarkFrontmatter from 'remark-frontmatter';
 import remarkMdxFrontmatter from 'remark-mdx-frontmatter';
@@ -13,6 +14,7 @@ export default defineConfig({
       remarkPlugins: [remarkFrontmatter, [remarkMdxFrontmatter, { name: 'attributes' }]],
       rehypePlugins: [rehypeHighlight],
     }),
+    tailwindcss(),
     reactRouter(),
     tsconfigPaths(),
     // react-icons v4 の ESM はディレクトリ import を含み Node で直接読めないため、サーバービルドに同梱する。
