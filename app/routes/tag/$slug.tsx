@@ -17,7 +17,7 @@ export const loader: LoaderFunction = async ({ params }) => {
 
   return data(loaderData, {
     headers: {
-      'Cache-Control': 'public, max-age=60 s-maxage=60',
+      'Cache-Control': 'public, max-age=60, s-maxage=60',
     },
   });
 };
