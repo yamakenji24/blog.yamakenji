@@ -1,6 +1,6 @@
-import { type LoaderFunction, type MetaFunction, data, useLoaderData } from 'react-router';
+import { type LoaderFunction, data, useLoaderData } from 'react-router';
 import { getBlogsByTag, type Blog } from '~/lib/blogs.server';
-import { usePageDescription, usePageTitle, useOGImageUrl } from '~/hooks';
+import { PAGE_CACHE_HEADERS, blogListMeta } from '~/lib/listPage';
 import { BreadCrumb, BLOG_LIST_TITLE } from '~/components/common';
 import { BlogListLayout } from '~/components/blog/BlogListLayout';
 
@@ -12,29 +12,12 @@ type LoaderData = {
 export const loader: LoaderFunction = async ({ params }) => {
   const tag = params.slug ?? '';
   const blogs = getBlogsByTag(tag);
-
   const loaderData: LoaderData = { blogs, tag };
 
-  return data(loaderData, {
-    headers: {
-      'Cache-Control': 'public, max-age=60, s-maxage=60',
-    },
-  });
+  return data(loaderData, { headers: PAGE_CACHE_HEADERS });
 };
 
-export const meta: MetaFunction = () => {
-  const description = usePageDescription();
-  const title = usePageTitle();
-  const ogImage = useOGImageUrl();
-
-  return [
-    { title: title },
-    { name: 'description', content: description },
-    { property: 'og:description', content: description },
-    { property: 'og:image', content: ogImage },
-    { property: 'twitter:image', content: ogImage },
-  ];
-};
+export const meta = blogListMeta;
 
 export default function TagPost() {
   const { blogs, tag } = useLoaderData<LoaderData>();
