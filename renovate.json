@@ -34,7 +34,7 @@
     },
     {
       "groupName": "ESLint",
-      "matchPackageNames": ["eslint", "eslint-*", "@typescript-eslint/*"]
+      "matchPackageNames": ["eslint", "eslint-*", "@eslint/*", "typescript-eslint", "@typescript-eslint/*"]
     },
     {
       "description": "minor と patch は CI が通れば自動マージする",
