@@ -1,6 +1,11 @@
 name: Update SnapShots
 on:
   workflow_dispatch:
+    inputs:
+      base_url:
+        description: '撮影する URL。PR のプレビュー URL を渡すと、マージ前の見た目で基準画像を作り直せる'
+        required: true
+        default: 'https://blog.yamakenji.com'
 
 env:
   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -14,8 +19,6 @@ jobs:
       pull-requests: write
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version-file: 'package.json'
@@ -23,24 +26,32 @@ jobs:
         run: npm ci --ignore-scripts
       - name: Install playwright
         run: npm run install:playwright
-      - name: build
-        run: npm run build
       - name: Update Snapshots
         run: npm run test:update-snapshots
+        env:
+          BASE_URL: ${{ inputs.base_url }}
+      # 基準画像の更新 PR は、ワークフローを実行したブランチに向けて作る
       - name: Create Pull Request
-        id: create_pr
+        env:
+          BASE_BRANCH: ${{ github.ref_name }}
+          SNAPSHOT_URL: ${{ inputs.base_url }}
         run: |
+          if [ -z "$(git status --porcelain e2e/blog-watcher.spec.ts-snapshots)" ]; then
+            echo "基準画像に差分がないため、PR は作らない"
+            exit 0
+          fi
+
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+
           update_date=$(date +'%Y-%m-%d')
-          update_datetime=$(date +'%Y%m%d%H%M%S')
-          body=$(cat << EOS
-          Update Screenshot $update_date
-          EOS
-          )
+          branch_name="update_screenshot_$(date +'%Y%m%d%H%M%S')"
           pr_title="Update Screenshot $update_date"
-          branch_name="update_screenshot_$update_datetime"
-          
-          git checkout -b $branch_name
-          git push origin $branch_name
-          pr_url=$(gh pr create --base main --head $branch_name --title "$pr_title" --body "$body")
-          echo "pr_url=$(echo $pr_url)" >> $GITHUB_OUTPUT
-          echo "pr_title=$(echo $pr_title)" >> $GITHUB_OUTPUT
+
+          git checkout -b "$branch_name"
+          git add e2e/blog-watcher.spec.ts-snapshots
+          git commit -m "$pr_title"
+          git push origin "$branch_name"
+
+          gh pr create --base "$BASE_BRANCH" --head "$branch_name" --title "$pr_title" \
+            --body "$SNAPSHOT_URL を撮影して基準画像を更新した"
